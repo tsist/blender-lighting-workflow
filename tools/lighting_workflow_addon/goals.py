@@ -3,6 +3,7 @@
 from contextlib import ExitStack
 from copy import deepcopy
 import json
+from time import perf_counter
 from uuid import uuid4
 
 import numpy as np
@@ -101,6 +102,8 @@ def _preflight(request, scene, layer, states):
             rig_id, light_id = edit.managed
             baseline = states[rig_id]['lights'][light_id]['baseline']
             current = advanced.link_values(edit.obj)
+            if 'receivers_members' in current:
+                core._fail('UNSUPPORTED', 'Goal link edits cannot replace explicit object/collection members: ' + edit.obj.name)
             for field, default in (('receivers', []), ('receivers_mode', 'INCLUDE')):
                 core._conflict(current[field], baseline.get(field, default),
                                'Manual receiver edit: ' + edit.obj.name, 'error')
@@ -298,6 +301,46 @@ def _run_measurement(constraints, sample, stage, edits):
             'lights': [edit.read() for edit in edits.values()]}
 
 
+def _run_group_measurement(scene, layer, constraints, sampling, edits, stage):
+    started = perf_counter()
+    stage()
+    names = list(edits)
+    current = np.array([edit.source for edit in edits.values()])
+    minimum = np.array([edit.minimum for edit in edits.values()])
+    maximum = np.array([edit.maximum for edit in edits.values()])
+    reference = np.where(current > 0, current, maximum)
+    objects = [edit.obj for edit in edits.values()]
+    for obj, energy in zip(objects, reference, strict=True):
+        _set_energy(obj, energy)
+    with measurement(scene, layer, constraints.regions, sampling, objects) as (sample, size, device):
+        render_started = perf_counter()
+        prepare_seconds = render_started - started
+        combined, group_values = sample()
+        render_seconds = perf_counter() - render_started
+    responses = np.asarray(group_values, dtype=float).T
+    total = np.asarray(combined, dtype=float)
+    if not np.isfinite(responses).all() or not np.isfinite(total).all():
+        core._fail('UNMEASURABLE', 'Light Group samples must be finite')
+    dark = total - responses.sum(axis=1)
+    if (dark < -1e-5 - 1e-5 * np.abs(total)).any():
+        core._fail('VALIDATION_FAILED', 'Light Group contribution exceeds the Combined pass')
+    responses = np.divide(responses, reference, out=np.zeros_like(responses), where=reference > 0)
+    before = dark + responses @ current
+    constraints.validate_source(before)
+    energies, predicted = constraints.solve(before, dark, responses, names, current, minimum, maximum)
+    for obj, energy in zip(objects, energies, strict=True):
+        _set_energy(obj, energy)
+    actual = np.asarray([_energy(obj) for obj in objects])
+    groups = {group: responses @ np.where(np.isin(names, group), actual, 0) for group in constraints.groups}
+    values = constraints.report(before, dark + responses @ actual, groups)
+    return {'render_count': 1, 'predicted': predicted, 'constraints': values,
+            'lights': [edit.read() for edit in edits.values()], 'dimensions': size, 'device': device,
+            'prepare_seconds': prepare_seconds, 'render_seconds': render_seconds,
+            'solve_seconds': perf_counter() - started,
+            'measured_baseline_luminance': before.tolist(), 'inferred_fixed_luminance': dark.tolist(),
+            'measurement_method': 'single_linear_light_group_render'}
+
+
 def tune(request):
     """Tune native powers. Return measured constraints and persist only a passing result."""
     request = normalize_request(request)
@@ -320,11 +363,17 @@ def tune(request):
             for spec in request['light_links']:
                 links[spec['light']] = _set_receiver(scene, edits[spec['light']], spec, undo)
 
-        with measurement(scene, layer, constraints.regions, request['sampling']) as (sample, dimensions):
-            result = _run_measurement(constraints, sample, stage, edits)
+        sampling = request['sampling']
+        backend = sampling['device']['backend']
+        if backend == 'CPU':
+            with measurement(scene, layer, constraints.regions, sampling) as (sample, dimensions):
+                result = _run_measurement(constraints, sample, stage, edits)
+            result.update(dimensions=dimensions, device={'backend': 'CPU'}, measurement_method='successive_cpu_renders')
+        else:
+            result = _run_group_measurement(scene, layer, constraints, sampling, edits, stage)
         result.update(scene=scene.name, view_layer=layer.name, frame=scene.frame_current, camera=scene.camera.name,
-                      source_engine=source_engine, measurement_engine='CYCLES', measurement_device='CPU',
-                      measurement_space='scene_linear_raw', dimensions=dimensions, sampling=request['sampling'],
+                      source_engine=source_engine, measurement_engine='CYCLES', measurement_device=backend,
+                      measurement_space='scene_linear_raw', sampling=sampling,
                       added_lights=sorted(new),
                       receiver_changes=[{'object': name, 'source_collection': _identity(prior),
                                          'final_collection': _identity(final)} for name, (prior, final) in links.items()])

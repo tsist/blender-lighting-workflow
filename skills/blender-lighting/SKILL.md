@@ -7,6 +7,8 @@ metadata:
 
 # Blender 灯光制作
 
+普通 `blenderctl lighting` 使用 1.0 灯光工作台。可登记同场景的 IES、Gobo、色温、光组与角色骨锚。验收求解时写清墙钟、渲染次数、设备、画幅和采样，分别核对首次启动与热态。既有 `production.run` 作业按原发行版和实现指纹恢复。
+
 本技能负责把布光意图做成可编辑、可还原、可跨镜复用的 Blender 灯光方案，属于 [镜头与灯光部门](https://github.com/tsist/blender-ai-workflow/blob/main/skills/blender-work-methodology/references/departments/camera-lighting.md)。留住材质审看时的中性基线灯当参照，再搭成片主灯组与单镜补光，用实拍画面把关造型、光比与情绪。
 
 ## 怎么做
@@ -21,7 +23,7 @@ $batch = 'work/audit/<batch>/'
 $jobs  = Join-Path $batch 'jobs'
 New-Item -ItemType Directory -Path $jobs -Force | Out-Null
 
-$src = '<PROJECT_ROOT>/work\tea\shot01-camera.blend'
+$src = '<PROJECT_ROOT>\work\tea\shot01-camera.blend'
 $sha = (Get-FileHash -LiteralPath $src -Algorithm SHA256).Hash.ToLowerInvariant()
 
 # 实时查看最新动作、发行号与字段说明
@@ -81,7 +83,9 @@ $sha = (Get-FileHash -LiteralPath $src -Algorithm SHA256).Hash.ToLowerInvariant(
 
 ## Blender 5.3 画面目标调光
 
-使用 [blenderctl v0.64.0](https://github.com/tsist/blenderctl/releases/tag/v0.64.0) 的 `production.run`，设置 `release: "1.0.0"` 与 `domain: "lighting"`。组合主体相对曝光、背景漂移容差、主辅光比和画面区域亮度。默认只调整点名静态灯的功率。新增 AREA 补光或更改接收链接须分别显式授权。读取 Cycles CPU 同帧测量、保护与回滚回执，再用目标引擎出图检查。[可移植请求示例](references/goal-lighting.md)
+从 `discover --product lighting` 核对本机候选。公共 `production.run` 的 `domain` 取 `lighting`。在同机位、帧和视图层写 `exposure`（主体相对档位及保护对象）、`key_fill`（同区域主辅贡献比）、`brightness`（归一化画面区域线性亮度范围），可组合。默认只调整请求列出的静态灯具。额外补光或改灯光链接分别传明确授权和对象。
+
+先看原始、目标、候选的实测和容差，再核对未点名灯、共用数据及链接。未达可行范围时以回执中的约束和回退状态为准。场景线性测量在样本数明确的 Cycles CPU 下完成，最终引擎画面另行复查。不同镜头的独立工程可一起提交，避免并行写同一工程。本机候选调用（`work/audit/<batch>/`）
 
 ## 交给下游
 

@@ -52,14 +52,14 @@ $ctl = './blenderctl.ps1'
 ## 插件与 CLI 实现位置
 
 - **Lighting Workflow 插件源码**：
-  - `tools/lighting_workflow_addon/contract.py`（核心字段与校验规则）
-  - `tools/lighting_workflow_addon/core.py`（创建、补丁、检查与还原逻辑）
-  - `tools/lighting_workflow_addon/advanced.py`（光链接、控光板与世界环境处理）
-  - `tools/lighting_workflow_addon/templates.py`（实际状态导出、修订与实例化迁移）
-  - `tools/lighting_workflow_addon/ui.py`（面板与内嵌快照操作）
+  - `<PROJECT_ROOT>/tools/lighting_workflow_addon/contract.py`（核心字段与校验规则）
+  - `<PROJECT_ROOT>/tools/lighting_workflow_addon/core.py`（创建、补丁、检查与还原逻辑）
+  - `<PROJECT_ROOT>/tools/lighting_workflow_addon/advanced.py`（光链接、控光板与世界环境处理）
+  - `<PROJECT_ROOT>/tools/lighting_workflow_addon/templates.py`（实际状态导出、修订与实例化迁移）
+  - `<PROJECT_ROOT>/tools/lighting_workflow_addon/ui.py`（面板与内嵌快照操作）
 - **公共 CLI 封装与验证**：
-  - `tools/blenderctl/lighting_interface.py`（CLI 子命令入口与参数解析）
-  - `tools/blenderctl/lighting_workflow_contract.py`（请求归一化与合同检查）
-  - `tools/blenderctl/lighting_workflow.py`（工作单元执行、资源闭环与双引擎预览）
-  - `tools/blenderctl/lighting_batch.py`（有界批量与断点续跑）
-  - `tools/blenderctl/lighting_verifier.py`（独立进程冷重开验证器）
+  - `<PROJECT_ROOT>/tools/blenderctl/lighting_interface.py`（CLI 子命令入口与参数解析）
+  - `<PROJECT_ROOT>/tools/blenderctl/lighting_workflow_contract.py`（请求归一化与合同检查）
+  - `<PROJECT_ROOT>/tools/blenderctl/lighting_workflow.py`（工作单元执行、资源闭环与双引擎预览）
+  - `<PROJECT_ROOT>/tools/blenderctl/lighting_batch.py`（有界批量与断点续跑）
+  - `<PROJECT_ROOT>/tools/blenderctl/lighting_verifier.py`（独立进程冷重开验证器）

@@ -2,7 +2,7 @@
 
 from copy import deepcopy
 
-from .contract import BOOL, NAME, VEC, WorkflowError, _unique, _validate, arr, num, obj
+from .contract import BOOL, DEVICE, NAME, VEC, WorkflowError, _unique, _validate, arr, num, obj
 
 
 LIMIT = 1e8
@@ -30,7 +30,8 @@ SCHEMA = obj({
     'allow_add_lights': BOOL, 'allow_link_changes': BOOL,
     'exposure': arr(EXPOSURE, 0, 16), 'key_fill': arr(RATIO, 0, 8),
     'brightness': arr(BRIGHTNESS, 0, 16),
-    'sampling': obj({'width': COUNT(16, 2048), 'samples': COUNT(1, 512), 'threads': COUNT(1, 32)}),
+    'sampling': obj({'width': COUNT(16, 2048), 'samples': COUNT(1, 512), 'threads': COUNT(1, 32),
+                     'device': DEVICE}),
 }, ('scene', 'view_layer', 'lights'))
 
 
@@ -46,6 +47,11 @@ def normalize_request(value):
     for key in ('exposure', 'key_fill', 'brightness', 'add_lights', 'light_links'):
         value.setdefault(key, [])
     value['sampling'] = {'width': 256, 'samples': 32, 'threads': 4, **value.get('sampling', {})}
+    device = value['sampling'].setdefault('device', {'backend': 'CPU'})
+    if device['backend'] == 'GRAPHICS' or (device['backend'] != 'CPU' and not device.get('id')):
+        raise WorkflowError('INVALID_REQUEST', 'GPU measurement needs exact native CUDA/OPTIX device ID')
+    if device['backend'] != 'CPU' and (value['add_lights'] or value['light_links']):
+        raise WorkflowError('UNSUPPORTED', 'One-render GPU mode requires fixed light topology and linking')
     if not any(value[key] for key in ('exposure', 'key_fill', 'brightness')):
         raise WorkflowError('INVALID_REQUEST', 'At least one lighting constraint is required')
     for edits, permission in (('add_lights', 'allow_add_lights'), ('light_links', 'allow_link_changes')):

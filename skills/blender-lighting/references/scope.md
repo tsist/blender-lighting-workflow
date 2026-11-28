@@ -29,5 +29,5 @@
 - **相机与镜头表**：构图调整、景别切换和镜头起止帧排定，交由 [blender-camera-workflow](https://github.com/tsist/blender-camera-workflow/blob/main/skills/blender-camera-workflow/SKILL.md) 统筹。
 - **材质与着色修改**：排查后确认发灰、塑料感或高光异常源自材质节点或贴图，以及为三渲二分别配置 Cycles / EEVEE 专属着色器时，交由 [blender-material-authoring](https://github.com/tsist/blender-material-workflow/blob/main/skills/blender-material-authoring/SKILL.md) 或 [blender-toon-workflow](https://github.com/tsist/blender-toon-workflow/blob/main/skills/blender-toon-workflow/SKILL.md) 处理，再把定稿副本交回布光。
 - **批量镜头渲染与后期合成**：多镜头动画序列渲染交由 [blender-render-batch](https://github.com/tsist/blender-render-batch/blob/main/skills/blender-render-batch/SKILL.md)；辉光、景深、调色与后期深度补光交由 [blender-compositing](https://github.com/tsist/blender-compositing-workflow/blob/main/skills/blender-compositing/SKILL.md)。
-- **正式资产入库**：带灯光或独立道具通过审看需要归档入库时，交由 [blender-asset-manager](https://github.com/tsist/blenderctl/blob/main/skills/blender-asset-manager/SKILL.md) 执行命名校验、目录编目与发布事务。
+- **正式资产入库**：带灯光或独立道具通过审看需要归档入库时，交由 [blender-asset-manager](https://github.com/tsist/blender-ai-workflow/blob/main/skills/blender-asset-manager/SKILL.md) 执行命名校验、目录编目与发布事务。
 - **超范围特性**：涉及完整灯光关键帧动画编排、IES/Gobo 投射纹理或复杂体积雾制作时，先在工作副本上用 Blender 原生节点与动画工具配合实现，再由灯光环节统一核验最终画面。

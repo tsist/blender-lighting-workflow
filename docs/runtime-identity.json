@@ -2,7 +2,7 @@
   "plugin_version": "0.3.0",
   "cli_version": "0.57.0",
   "skill_version": "1.1.0",
-  "implementation_sha256": "2c3f878fa73ebc236635918477d378f9b013f06f636fa977cd783de3dfd0bbd3",
+  "implementation_sha256": "ef19e718e955694af135781ecbcdce042a38902d2b06b9fb3b93a2a7d054f87c",
   "runtime_documents": [
     {
       "file": "tools/blenderctl/adaptive_sampling.py",
@@ -614,27 +614,31 @@
     },
     {
       "file": "tools/lighting_workflow_addon/__init__.py",
-      "expected_sha256": "51541f64c9a7e08ac1e0bf70e8a21ca7a98750a401f16102689c4690e77ef34c"
+      "expected_sha256": "370a4cd7ab71f0fdb914fa6c6f1afcee642e4404b2bc02f3bc35ffe8c8d9e1fc"
     },
     {
       "file": "tools/lighting_workflow_addon/advanced.py",
-      "expected_sha256": "239fae605c27d9242ba62430e4d6f1730606dd02cd107907a0b083bed8327059"
+      "expected_sha256": "6c4a5051cc7e1f7769e1f88d3ecd0a9ebc906e7c1b8c42e950ac13e719a243b0"
+    },
+    {
+      "file": "tools/lighting_workflow_addon/commercial.py",
+      "expected_sha256": "8f498b684bfe5b2bb51cf56a6fbbf6f3abec3b79642be48ec076b79f0250c1c1"
     },
     {
       "file": "tools/lighting_workflow_addon/contract.py",
-      "expected_sha256": "e5d21ac63e1b3af292a6e0cb2f0c85751317f166a17aabd1b62893c41b680704"
+      "expected_sha256": "e443932dee4bf03f992a4e545eafa514cbc7d1738ca9c3256f295a06a4d7106e"
     },
     {
       "file": "tools/lighting_workflow_addon/core.py",
-      "expected_sha256": "94b5616519d7c6df909991afe035fe5ff39113aa143dbc4a3f5b1ae0c4e8e22e"
+      "expected_sha256": "63b5f51de8dfe09ef8eb68bf1d3e5ed646fece6c975488e4493b4b065b4db7bf"
     },
     {
       "file": "tools/lighting_workflow_addon/goal_contract.py",
-      "expected_sha256": "f905c38d64aa416a0e122f50aa84261a67ce65780947031142b19efa10d6ee7b"
+      "expected_sha256": "fed9f71c67ff1fd14245f0a752f8582d6b3fa70a7c2ba8e05108f763a7f49737"
     },
     {
       "file": "tools/lighting_workflow_addon/goal_measure.py",
-      "expected_sha256": "4e5a316b055d5f815db231bec8128ba07df27a872c92c88e5640ca6495b5b52b"
+      "expected_sha256": "d792b4982d404ea2d826e00c11c9a06a7fca66c9dc8f136bcdec7e8995d04e94"
     },
     {
       "file": "tools/lighting_workflow_addon/goal_solver.py",
@@ -642,7 +646,11 @@
     },
     {
       "file": "tools/lighting_workflow_addon/goals.py",
-      "expected_sha256": "220761d83c1317c81f563a08998d6102858b35f8527ece12ed3f48ccbccba247"
+      "expected_sha256": "fe19062c77c330d29291a58e9386b9237c7326e587cbcf84d87b221d39933f4c"
+    },
+    {
+      "file": "tools/lighting_workflow_addon/gpu_solve_worker.py",
+      "expected_sha256": "85946b6e124946f56106fc615cd85607206ba77e2069101d2b026c94485433ef"
     },
     {
       "file": "tools/lighting_workflow_addon/presets.py",
@@ -650,11 +658,11 @@
     },
     {
       "file": "tools/lighting_workflow_addon/templates.py",
-      "expected_sha256": "ece8b4789a84991adcaf96a29af7ac160dcf75b5fa7df9cdab92e19eb8725657"
+      "expected_sha256": "898e471d01e5a9fe5483c1c6582fa5773103954e26504e837835af6e87d8b2b9"
     },
     {
       "file": "tools/lighting_workflow_addon/ui.py",
-      "expected_sha256": "dfbf96b55207d7d260f9669dec6082c3e987784d4b13eb7b142aa59616eede71"
+      "expected_sha256": "6e3a851ad07c0395576933a3511e0f50a91a6684b2bb114cc5be7b0362b2cddb"
     }
   ],
   "extension_archive": {
