@@ -32,6 +32,17 @@ class LightingPaths(unittest.TestCase):
         value = contract.normalize_inspect_params(dict(self.inputs, scene="Scene"))
         self.assertEqual(value["file"], str(self.src.resolve()))
 
+    @unittest.skipUnless(sys.platform.startswith("linux"), "Linux long filesystem paths")
+    def test_source_beyond_2048_characters(self):
+        root = Path(self.tmp.name)
+        while len(str(root)) <= 2048:
+            root /= "p" * 100
+        root.mkdir(parents=True)
+        source = root / "source.blend"
+        source.touch()
+        value = contract.normalize_inspect_params(dict(self.inputs, file=str(source), scene="Scene"))
+        self.assertEqual(value["file"], str(source))
+
     def test_guards_unchanged(self):
         req = dict(self.inputs, scene="Scene")
         for diff in (dict(scene="x"*161), dict(file="relative.blend"),
