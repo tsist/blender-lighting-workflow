@@ -26,7 +26,7 @@ def num(lo=-1e6, hi=1e6):
 
 
 NAME = {'type': 'string', 'minLength': 1, 'maxLength': 160}
-PATH = {'type': 'string', 'minLength': 1, 'maxLength': 2048}
+PATH = {'type': 'string', 'minLength': 1, 'maxLength': 4096}
 ID = {'type': 'string', 'pattern': r'^[A-Za-z][A-Za-z0-9_-]{0,63}$'}
 SHA = {'type': 'string', 'pattern': r'^[0-9a-f]{64}$'}
 BOOL = {'type': 'boolean'}

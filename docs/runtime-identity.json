@@ -2,7 +2,7 @@
   "plugin_version": "0.3.0",
   "cli_version": "0.57.0",
   "skill_version": "1.1.0",
-  "implementation_sha256": "ef19e718e955694af135781ecbcdce042a38902d2b06b9fb3b93a2a7d054f87c",
+  "implementation_sha256": "b09d7bcbd5e1a657f88e3292da95ace20b376f9c7494bc528930e8708177b682",
   "runtime_documents": [
     {
       "file": "tools/blenderctl/adaptive_sampling.py",
@@ -626,7 +626,7 @@
     },
     {
       "file": "tools/lighting_workflow_addon/contract.py",
-      "expected_sha256": "e443932dee4bf03f992a4e545eafa514cbc7d1738ca9c3256f295a06a4d7106e"
+      "expected_sha256": "4ddd4e1c124eeb607544d251b73e6e1cbfff2941b8358f5296df5a511787b096"
     },
     {
       "file": "tools/lighting_workflow_addon/core.py",
@@ -666,11 +666,11 @@
     }
   ],
   "extension_archive": {
-    "file": "dist/lighting_workflow-0.3.0.zip",
-    "sha256": "a42c39275237f9060fa9e123049103690cebc8ef5f82fcc71c2f4f9e6a0b7983",
-    "bytes": 43693
+    "file": "dist/lighting_workflow-dev-long-path.zip",
+    "sha256": "eae98ed4f2f8b4658de778553c55c022b1197c65aed7a49809df142f7ced9f50",
+    "bytes": 108281
   },
-  "source_scope": "All lighting identity runtime files retain original byte content and directory layout; additional existing geometry/material runtime dependencies retain bytes, outside this release validation scope",
+  "source_scope": "Development long-path build from the 1.1.0 extension sources. The archive includes the reviewed UI modules and icons. Published release assets retain their original identities.",
   "production_cli": {
     "repository": "tsist/blenderctl",
     "version": "0.64.0",

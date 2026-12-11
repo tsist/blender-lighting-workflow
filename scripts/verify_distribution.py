@@ -50,8 +50,9 @@ def verify(root,extension=None):
         ref=identity['extension_archive']
         if sha(extension)!=ref['sha256'] or extension.stat().st_size!=ref['bytes']:raise ValueError('Extension ZIP changed')
         with zipfile.ZipFile(extension) as z:
-            members={p.name:p for p in (root/'tools/lighting_workflow_addon').iterdir()
-                     if p.is_file() and (p.suffix=='.py' or p.name=='blender_manifest.toml')}
+            addon = root / 'tools/lighting_workflow_addon'
+            members = {path.relative_to(addon).as_posix(): path for path in files
+                       if path.is_relative_to(addon)}
             if sorted(z.namelist())!=sorted(members) or z.testzip() is not None:raise ValueError('Extension member inventory changed')
             for name,path in members.items():
                 if z.read(name)!=path.read_bytes():raise ValueError('Extension member changed: '+name)
