@@ -44,3 +44,13 @@ $request | ConvertTo-Json -Depth 10 | Set-Content './light-goals.json' -Encoding
 - The default adjusts power of named eligible static lights. To add a local AREA fill, supply name, position, aim, size, and permitted power bounds under `add_lights`, with `allow_add_lights = $true`. To change a named emitter's receiver links, supply `light_links` with `allow_link_changes = $true`.
 - Cycles CPU measures the constraints at the declared sample count. Read `production-report.json` for baseline and measured values, tolerances, before and after powers, and protection status. An unsatisfied request reports the conflict and preserves the source without promoting a candidate. Use `apply = $false` to assess a proposal without saving.
 - For an applied request, keep the candidate path and SHA-256. Review the final render separately in your production engine at the actual exposure and output settings.
+
+## Linux CPU validation
+
+The source extension uses Blender's CPU solver without a display or GPU. To reproduce the source and background-worker check on Linux x86_64 with Blender **5.3.0 build `02f0899d78e3)**:
+
+```sh
+/absolute/path/to/blender --background --threads 2 --factory-startup --disable-autoexec   --offline-mode --python-exit-code 1 --python scripts/test_linux_goal_cpu.py
+```
+
+The synthetic 96×48 fixture tests measurement-only rollback, refusal of conflicting power bounds, and successful adjustment of two named lights. It checks subject exposure, a protected object, key/fill ratio and ROI linear luminance, and also runs the actual background worker with an isolated saved snapshot and explicit CPU mode. The snapshot checksum remains unchanged. Look for the `LIGHTING_CPU` JSON receipt. This is extension/worker evidence, not a test of EEVEE, GPU, interactive timers or the separate blenderctl production distribution.
